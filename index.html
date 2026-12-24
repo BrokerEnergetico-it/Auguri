@@ -36,21 +36,23 @@
       display: flex;
       gap: 12px;
       z-index: 10;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    a.btn {
+    button, a.btn {
       background: linear-gradient(135deg, #d4af37, #f3e5ab);
       color: #102542;
       border: none;
-      padding: 12px 24px;
+      padding: 12px 20px;
       border-radius: 30px;
       font-weight: bold;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       text-decoration: none;
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
       transition: transform 0.2s;
     }
-    a.btn:active { transform: scale(0.96); }
+    button:active, a.btn:active { transform: scale(0.96); }
     .sparkle {
       position: absolute;
       background: #fff8dc;
@@ -77,10 +79,16 @@
   </div>
 
   <div class="actions">
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Attiva Musica</button>
     <a class="btn" id="waShare" target="_blank">📲 Condividi su WhatsApp</a>
   </div>
 
+  <audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
+    // Scintille dorate animate
     for (let i = 0; i < 45; i++) {
       let s = document.createElement('div');
       s.className = 'sparkle';
@@ -94,10 +102,24 @@
       document.body.appendChild(s);
     }
 
+    // Controllo audio MP3
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = '⏸️ Pausa Musica';
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 Attiva Musica';
+      }
+    }
+
+    // Link condivisione WhatsApp
     const pageUrl = encodeURIComponent(window.location.href);
     const text = encodeURIComponent("✨ Tantissimi auguri di Buon Natale e Felice Anno Nuovo! Guarda il biglietto: ");
     document.getElementById('waShare').href = "https://whatsapp.com" + text + pageUrl;
   </script>
 </body>
 </html>
-
