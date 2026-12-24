@@ -1,1 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buon Natale e Felice Anno Nuovo - BrokerEnergetico.it</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at center, #2b1d0e 0%, #0d0905 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      color: #fff;
+      overflow: hidden;
+      padding: 15px;
+    }
+    .card {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+      animation: float 4s ease-in-out infinite;
+    }
+    .card img {
+      width: 100%;
+      display: block;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+    a.btn {
+      background: linear-gradient(135deg, #d4af37, #f3e5ab);
+      color: #102542;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      transition: transform 0.2s;
+    }
+    a.btn:active { transform: scale(0.96); }
+    .sparkle {
+      position: absolute;
+      background: #fff8dc;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 8px #ffd700;
+      animation: twinkle linear infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes twinkle {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-100vh) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="auguri.jpg" alt="Buon Natale e Felice Anno Nuovo">
+  </div>
+
+  <div class="actions">
+    <a class="btn" id="waShare" target="_blank">📲 Condividi su WhatsApp</a>
+  </div>
+
+  <script>
+    for (let i = 0; i < 45; i++) {
+      let s = document.createElement('div');
+      s.className = 'sparkle';
+      let size = Math.random() * 5 + 2 + 'px';
+      s.style.width = size;
+      s.style.height = size;
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(s);
+    }
+
+    const pageUrl = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent("✨ Tantissimi auguri di Buon Natale e Felice Anno Nuovo! Guarda il biglietto: ");
+    document.getElementById('waShare').href = "https://whatsapp.com" + text + pageUrl;
+  </script>
+</body>
+</html>
 
